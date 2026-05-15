@@ -1,0 +1,190 @@
+/* === RESET === */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* === VARIÁVEIS GLOBAIS === */
+:root {
+    --roxo-fundo: #1A0A2E;
+    --roxo-medio: #2E1050;
+    --roxo-claro: #6B3FA0;
+    --rosa-vivo: #E040A0;
+    --rosa-escuro: #9C1C6E;
+    --rosa-claro: #F472B6;
+    --creme: #FAF0F5;
+    --branco: #ffffff;
+    --texto-muted: #C9A8D8;
+}
+
+/* === FONTES === */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+body, html {
+    height: 100%;
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--roxo-fundo);
+    color: var(--branco);
+    overflow: hidden;
+}
+
+/* === CONTAINER PRINCIPAL === */
+.container-principal {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* === FUNDO COM GRADIENTE E TEXTURA === */
+.container-principal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 60% 60% at 20% 50%, rgba(156, 28, 110, 0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 70% at 80% 30%, rgba(107, 63, 160, 0.4) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 50% 80%, rgba(224, 64, 160, 0.15) 0%, transparent 60%);
+    z-index: 0;
+}
+
+/* === GRADE DECORATIVA === */
+.container-principal::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(224, 64, 160, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 64, 160, 0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+}
+
+/* === IMAGEM SIMBÓLICA === */
+.moldura-img-simbolo {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 320px;
+    height: auto;
+    z-index: 1;
+    opacity: 0.12;
+    pointer-events: none;
+    mask-image: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+}
+
+.img-simbolo {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* === CONTEÚDO === */
+.conteudo {
+    position: relative;
+    z-index: 2;
+    animation: entrar 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* === RÓTULO SUPERIOR === */
+.rotulo {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rosa-claro);
+    border: 1px solid rgba(244, 114, 182, 0.4);
+    padding: 6px 20px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    backdrop-filter: blur(4px);
+    background: rgba(224, 64, 160, 0.08);
+}
+
+/* === TÍTULO === */
+.titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4.5rem, 18vw, 11rem);
+    font-weight: 700;
+    color: var(--branco);
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-shadow: 0 0 80px rgba(224, 64, 160, 0.4);
+    margin-bottom: 24px;
+}
+
+/* === SUBTÍTULO === */
+.caixa-subtitulo {
+    position: relative;
+    display: inline-block;
+}
+
+.subtitulo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 4vw, 1.8rem);
+    font-weight: 400;
+    color: var(--texto-muted);
+    letter-spacing: 0.02em;
+}
+
+.linha-decorativa {
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rosa-vivo), transparent);
+    margin: 16px auto 0;
+}
+
+/* === BOTÃO === */
+.btn-proximo {
+    position: absolute;
+    bottom: 50px;
+    z-index: 3;
+    background: transparent;
+    color: var(--branco);
+    padding: 14px 44px;
+    border: 1px solid rgba(244, 114, 182, 0.6);
+    border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(8px);
+    background: rgba(224, 64, 160, 0.1);
+    animation: entrar 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.btn-proximo:hover {
+    background: var(--rosa-vivo);
+    border-color: var(--rosa-vivo);
+    color: var(--branco);
+    box-shadow: 0 0 40px rgba(224, 64, 160, 0.5);
+    transform: translateY(-2px);
+}
+
+/* === ANIMAÇÃO === */
+@keyframes entrar {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* === RESPONSIVO === */
+@media (max-width: 768px) {
+    .titulo { font-size: 4.5rem; }
+    .moldura-img-simbolo { width: 160px; }
+    .btn-proximo { bottom: 40px; }
+}
